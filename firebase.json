@@ -1,0 +1,27 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "kinesis-4100b",
+          "appId": "1:420260945010:android:6d949b10994d6a1a47b6eb",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "kinesis-4100b",
+          "configurations": {
+            "android": "1:420260945010:android:6d949b10994d6a1a47b6eb",
+            "web": "1:420260945010:web:a92b468495404d6547b6eb"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

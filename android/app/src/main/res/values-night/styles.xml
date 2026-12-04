@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Igual no modo claro e no escuro: abertura sempre branca com a logo preta.
+     Ajustado à mão: o flutter_native_splash sobrescreve este arquivo. -->
+<resources>
+    <!-- Tema da abertura (até o Flutter desenhar o primeiro quadro). -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <!-- app é todo claro: barras brancas com ícones escuros, sem véu escuro por cima -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <!-- impede o "modo escuro forçado" (Xiaomi e outros) de escurecer o app -->
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+    <!-- Janela atrás do Flutter (só aparece antes do primeiro quadro). -->
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <!-- app é todo claro: barras brancas com ícones escuros, sem véu escuro por cima -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <!-- impede o "modo escuro forçado" (Xiaomi e outros) de escurecer o app -->
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>
