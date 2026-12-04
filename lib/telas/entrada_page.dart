@@ -6,7 +6,7 @@ import '../dados/perfil.dart';
 import '../servicos/repositorio.dart';
 import 'app_shell.dart';
 
-// [Slide Escopo / Fluxo] A área do usuário vem do papel salvo no perfil
+// A área do usuário vem do papel salvo no perfil
 // (clube/admin -> /clube, atleta -> /aluno).
 /// Rota certa para o usuário logado:
 /// sem perfil -> login; sem clube -> código do clube; senão a área dele.
@@ -27,7 +27,7 @@ Future<void> irParaAreaDoUsuario(BuildContext context) async {
   final repo = Repositorio.de(context);
   final perfil = await repo.perfil();
   if (!context.mounted) return;
-  // [Slide Navegação] pushNamedAndRemoveUntil com arguments:
+  // pushNamedAndRemoveUntil com arguments:
   // abre a área certa e remove o login da pilha.
   Navigator.pushNamedAndRemoveUntil(
     context,
@@ -85,7 +85,7 @@ class _EntradaPageState extends State<EntradaPage> with TickerProviderStateMixin
     ),
   );
 
-  // [Ciclo de vida] initState roda uma vez; o addPostFrameCallback espera
+  // initState roda uma vez; o addPostFrameCallback espera
   // o primeiro frame para poder navegar.
   @override
   void initState() {
@@ -100,7 +100,7 @@ class _EntradaPageState extends State<EntradaPage> with TickerProviderStateMixin
     super.dispose();
   }
 
-  // [Registros] Retorna dois valores de uma vez (rota, argumento) com um registro.
+  // Retorna dois valores de uma vez (rota, argumento) com um registro.
   /// (rota, argumento) para onde o usuário deve ir.
   Future<(String, Object?)> _destino() async {
     if (!widget.tourVisto) return ('/tour', null);

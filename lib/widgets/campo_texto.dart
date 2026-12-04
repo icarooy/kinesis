@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../tema/cores.dart';
 
-// [Slide Reuso] Componente reutilizável de campo de texto, usado em todos os formulários.
+// Componente reutilizável de campo de texto, usado em todos os formulários.
 /// Campo do figma: label em cima + input cinza arredondado com ícone.
 /// Reaproveitado em cadastro, login e qualquer formulário.
 class CampoTexto extends StatefulWidget {

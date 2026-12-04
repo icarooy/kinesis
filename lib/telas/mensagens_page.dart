@@ -85,7 +85,7 @@ class _MensagensPageState extends State<MensagensPage> {
       body: Column(
         children: [
           Expanded(
-            // [Slide Firebase / Navegação e estado] StreamBuilder escuta o Stream do
+            // StreamBuilder escuta o Stream do
             // Firestore (snapshots) e redesenha o chat a cada mensagem nova.
             child: StreamBuilder<List<Mensagem>>(
               stream: widget.mensagens,

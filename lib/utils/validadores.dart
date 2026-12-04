@@ -30,7 +30,7 @@ class Validadores {
     return ok ? null : 'E-mail inválido';
   }
 
-  // [Slide Validação] Senha forte exigida na criação de conta.
+  // Senha forte exigida na criação de conta.
   /// Mínimo 8 caracteres, com maiúscula, minúscula, número e símbolo.
   static String? senhaForte(String? v) {
     if (v == null || v.isEmpty) return 'Senha é obrigatória';
@@ -62,7 +62,7 @@ class Validadores {
     return true;
   }
 
-  // [Slide Validação] CPF conferido pelo dígito verificador, não só pelo formato.
+  // CPF conferido pelo dígito verificador, não só pelo formato.
   static String? cpf(String? v) {
     final erro = obrigatorio(v, 'CPF');
     if (erro != null) return erro;

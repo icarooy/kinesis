@@ -12,7 +12,7 @@ import 'entrada_page.dart';
 
 enum TipoLogin { atleta, clube }
 
-// [Slide Fluxo, passo 1] Tela de login: Stateful porque guarda o tipo
+// Tela de login: Stateful porque guarda o tipo
 // escolhido e o 'entrando' (carregando do botão).
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -36,7 +36,7 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  // [Slide Validação] Valida o Form, chama o repositório com await e trata
+  // Valida o Form, chama o repositório com await e trata
   // o erro com `on ErroApp catch` mostrando um SnackBar. O finally desliga o carregando.
   Future<void> _entrar() async {
     FocusScope.of(context).unfocus();
@@ -99,7 +99,7 @@ class _LoginPageState extends State<LoginPage> {
                     controller: _email,
                     teclado: TextInputType.emailAddress,
                     autofill: const [AutofillHints.email],
-                    // [Slide Validação] Validador reutilizável de e-mail (utils/validadores.dart).
+                    // Validador reutilizável de e-mail (utils/validadores.dart).
                     validator: Validadores.email,
                   ),
                   const SizedBox(height: 16),

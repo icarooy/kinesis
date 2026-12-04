@@ -48,14 +48,14 @@ class _TourPageState extends State<TourPage> {
 
   bool get _ultimo => atual == _passos.length - 1;
 
-  // [Ciclo de vida] dispose libera o PageController quando a tela sai da árvore.
+  // dispose libera o PageController quando a tela sai da árvore.
   @override
   void dispose() {
     _paginas.dispose();
     super.dispose();
   }
 
-  // [Slide Fluxo, passo 1] Salva no SharedPreferences que o tour foi visto
+  // Salva no SharedPreferences que o tour foi visto
   // e troca de tela com pushReplacementNamed (o tour sai da pilha).
   Future<void> _concluir() async {
     final prefs = await SharedPreferences.getInstance();

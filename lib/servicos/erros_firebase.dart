@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import 'repositorio.dart';
 
-// [Slide Validação / Firebase] Converte os códigos de erro do Firebase
+// Converte os códigos de erro do Firebase
 // (ex.: invalid-credential, network-request-failed) em mensagens para o usuário.
 // Usa switch como expressão (Dart 3).
 /// Converte erros do Firebase em mensagens em português para o usuário.

@@ -20,7 +20,7 @@ import '../utils/validadores.dart';
 import 'erros_firebase.dart';
 import 'repositorio.dart';
 
-// [Slide Firebase] Implementação real do Repositorio usando Firebase Auth e Cloud Firestore.
+// Implementação real do Repositorio usando Firebase Auth e Cloud Firestore.
 // A estrutura das coleções está descrita no comentário acima.
 /// Estrutura do banco:
 ///
@@ -54,7 +54,7 @@ class RepositorioFirestore implements Repositorio {
   CollectionReference<Map<String, dynamic>> _sub(String clubeId, String nome) =>
       _clube(clubeId).collection(nome);
 
-  // [Slide Validação] try/catch em volta de toda chamada ao Firebase:
+  // try/catch em volta de toda chamada ao Firebase:
   // qualquer erro vira um ErroApp com mensagem em português (traduzirErro).
   /// Executa e converte qualquer erro do Firebase numa mensagem em português.
   Future<T> _tentar<T>(Future<T> Function() acao) async {
@@ -82,7 +82,7 @@ class RepositorioFirestore implements Repositorio {
     return p;
   });
 
-  // [Slide Firebase] Firebase Auth: login com e-mail e senha.
+  // Firebase Auth: login com e-mail e senha.
   @override
   Future<void> entrar(String email, String senha) =>
       _tentar(() => _auth.signInWithEmailAndPassword(email: email.trim(), password: senha));
@@ -103,7 +103,7 @@ class RepositorioFirestore implements Repositorio {
     String? cargo,
     DateTime? nascimento,
   }) => _tentar(() async {
-    // [Slide Firebase] Cria a conta no Auth e depois o documento usuarios/{uid} no Firestore.
+    // Cria a conta no Auth e depois o documento usuarios/{uid} no Firestore.
     final cred = await _auth.createUserWithEmailAndPassword(email: email.trim(), password: senha);
     await cred.user!.updateDisplayName(nome.trim());
     await _usuarios.doc(cred.user!.uid).set({
@@ -124,7 +124,7 @@ class RepositorioFirestore implements Repositorio {
     final clube = _db.collection('clubes').doc();
     final usuario = await _usuarios.doc(dono).get();
 
-    // [Slide Firebase / Validação] batch(): gravação em lote, atômica.
+    // batch(): gravação em lote, atômica.
     // tudo junto: se uma parte falhar, nada é gravado
     final lote = _db.batch()
       ..set(clube, {
@@ -255,7 +255,7 @@ class RepositorioFirestore implements Repositorio {
   }
 
   // ---------- leitura ----------
-  // [Slide Firebase / Navegação e estado] Lê do Firestore tudo que as abas precisam
+  // Lê do Firestore tudo que as abas precisam
   // (get, where, orderBy) e monta um DadosApp. Chamado pelo AppShell.
   @override
   Future<DadosApp> carregar() => _tentar(() async {
@@ -697,7 +697,7 @@ class RepositorioFirestore implements Repositorio {
     );
   }
 
-  // [Slide Firebase] snapshots() devolve um Stream que emite a cada mudança:
+  // snapshots() devolve um Stream que emite a cada mudança:
   // é o que deixa o chat e os comentários em tempo real.
   Stream<List<Mensagem>> _ouvir(Query<Map<String, dynamic>> q) => q
       .orderBy('data')

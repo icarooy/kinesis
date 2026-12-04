@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../tema/cores.dart';
 
-// [Slide Reuso] Botão padrão do app, com estado de carregando.
+// Botão padrão do app, com estado de carregando.
 /// Botão preto do figma ("Criar Conta", "Entrar", "Nova Turma"...).
 /// Se [onPressed] for null o botão fica desabilitado (cinza).
 class BotaoPrimario extends StatelessWidget {

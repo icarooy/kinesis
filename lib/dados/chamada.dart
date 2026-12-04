@@ -1,6 +1,6 @@
 import 'atleta.dart';
 
-// [Slide Entidades / Fluxo, passo 5] Chamada 1:1 Evento: a lista de presença.
+// Chamada 1:1 Evento: a lista de presença.
 /// Chamada (lista de presença) de um evento/treino. O id é o do evento.
 class Chamada {
   final String eventoId;
@@ -22,7 +22,7 @@ class Chamada {
   double get taxa => chamados.isEmpty ? 0 : presentes.length / chamados.length;
 }
 
-// [Slide Fluxo, passo 6] A frequência é calculada a partir das chamadas
+// A frequência é calculada a partir das chamadas
 // (presenças / vezes em que foi chamado). Retorna null se nunca foi chamado.
 /// Frequência (%) de um atleta nas chamadas em que ele foi chamado; null se nunca foi.
 int? frequenciaDe(String atletaId, List<Chamada> chamadas) {

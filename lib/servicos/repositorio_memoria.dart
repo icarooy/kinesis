@@ -11,7 +11,7 @@ import '../dados/turma.dart';
 import '../dados/perfil.dart';
 import 'repositorio.dart';
 
-// [Slide Reuso] Segunda implementação da mesma interface, sem Firebase:
+// Segunda implementação da mesma interface, sem Firebase:
 // usada no modo demo (--dart-define=DEMO=true) e nos testes.
 /// Repositório sem internet, com os dados de exemplo das telas.
 /// Usado nos testes e para ver as telas sem login.

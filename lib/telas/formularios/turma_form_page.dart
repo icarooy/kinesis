@@ -28,7 +28,7 @@ class TurmaFormPage extends StatefulWidget {
   State<TurmaFormPage> createState() => _TurmaFormPageState();
 }
 
-// [Slide Reuso] Usa o mixin SalvarFormulario: só precisa implementar gravar().
+// Usa o mixin SalvarFormulario: só precisa implementar gravar().
 class _TurmaFormPageState extends State<TurmaFormPage> with SalvarFormulario<TurmaFormPage, Turma> {
   Turma? get t => widget.turma;
   bool get editando => t != null;
@@ -61,7 +61,7 @@ class _TurmaFormPageState extends State<TurmaFormPage> with SalvarFormulario<Tur
     return 'TUR-${proximo.toString().padLeft(3, '0')}';
   }
 
-  // [Ciclo de vida] dispose libera os controllers do formulário.
+  // dispose libera os controllers do formulário.
   @override
   void dispose() {
     for (final c in [_nome, _professor, _local, _vitorias]) {

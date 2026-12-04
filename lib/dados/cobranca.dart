@@ -2,7 +2,7 @@ import 'atleta.dart';
 
 enum StatusCobranca { pendente, pago }
 
-// [Slide Entidades] Cobrança: de um atleta ou de todos (atletaId = 'todos').
+// Cobrança: de um atleta ou de todos (atletaId = 'todos').
 // O status sai do getter abaixo: pendente enquanto pagoEm for null.
 /// Cobrança do clube (mensalidade, taxa de jogo...).
 class Cobranca {

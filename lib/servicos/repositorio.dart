@@ -35,7 +35,7 @@ class NovoClube {
   });
 }
 
-// [Slide Reuso] Classe abstrata = contrato. As telas só conhecem
+// Classe abstrata = contrato. As telas só conhecem
 // esta interface; RepositorioFirestore e RepositorioMemoria a implementam (implements).
 // Assim a lógica de dados fica separada da interface (menos acoplamento).
 /// Tudo que as telas leem/gravam passa por aqui. As telas não conhecem o Firebase:
@@ -97,7 +97,7 @@ abstract class Repositorio {
   Future<Publicacao> salvarPublicacao(String clubeId, Publicacao publicacao);
 
   // Tempo real: a tela se inscreve e recebe a lista atualizada a cada mudança.
-  // [Slide Firebase] Stream: a tela recebe uma nova lista a cada mudança no banco.
+  // Stream: a tela recebe uma nova lista a cada mudança no banco.
   Stream<List<Mensagem>> comentarios(String clubeId, String publicacaoId);
   Future<void> comentar(String clubeId, String publicacaoId, String texto);
   Stream<List<Mensagem>> mensagens(String clubeId, String conversaId);
@@ -117,7 +117,7 @@ abstract class Repositorio {
   }
 }
 
-// [Slide Reuso] InheritedWidget: o mecanismo em que o Provider se baseia.
+// InheritedWidget: o mecanismo em que o Provider se baseia.
 // Qualquer widget abaixo dele acessa o repositório com Repositorio.de(context).
 /// Disponibiliza o [Repositorio] para todas as telas (injeção de dependência simples).
 class ProvedorRepositorio extends InheritedWidget {
@@ -129,7 +129,7 @@ class ProvedorRepositorio extends InheritedWidget {
   bool updateShouldNotify(ProvedorRepositorio oldWidget) => repositorio != oldWidget.repositorio;
 }
 
-// [Slide Validação] Exceção própria do app, já com a mensagem em português
+// Exceção própria do app, já com a mensagem em português
 // para mostrar ao usuário (capturada com `on ErroApp catch`).
 /// Erro com mensagem pronta pra mostrar ao usuário.
 class ErroApp implements Exception {

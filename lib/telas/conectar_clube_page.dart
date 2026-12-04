@@ -34,7 +34,7 @@ class _ConectarClubePageState extends State<ConectarClubePage> {
 
   /// Lê o QR do clube, preenche o código e já conecta.
   Future<void> _escanear() async {
-    // [Slide Escopo / Navegação] Abre a câmera (EscanearPage) e espera o
+    // Abre a câmera (EscanearPage) e espera o
     // resultado: o pop devolve o código lido no QR.
     final lido = await Navigator.push<String>(
       context,
@@ -52,7 +52,7 @@ class _ConectarClubePageState extends State<ConectarClubePage> {
       erro = null;
     });
     try {
-      // [Slide Fluxo, passo 4 · Firebase] Vincula o usuário ao clube pelo código de 6 dígitos.
+      // Vincula o usuário ao clube pelo código de 6 dígitos.
       await Repositorio.de(context).conectarAoClube(_codigo.text);
     } on ErroApp catch (e) {
       if (mounted) {

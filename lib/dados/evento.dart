@@ -1,4 +1,4 @@
-// [Slide Entidades] Evento do calendário: de uma turma ou de todas (turmaId null).
+// Evento do calendário: de uma turma ou de todas (turmaId null).
 /// Evento do calendário (treino, jogo, reunião...).
 class Evento {
   /// Id do documento no Firestore ('' nos dados de exemplo).

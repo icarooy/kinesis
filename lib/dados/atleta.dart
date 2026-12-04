@@ -1,6 +1,6 @@
 enum StatusPagamento { emDia, pendente, atrasado }
 
-// [Slide Entidades] Atleta: ficha dentro do clube, ligada a uma Turma por turmaId.
+// Atleta: ficha dentro do clube, ligada a uma Turma por turmaId.
 // contaUid é null enquanto o atleta não cria a conta.
 /// Atleta do clube (tela de gerenciamento, ranking e membros da turma).
 class Atleta {

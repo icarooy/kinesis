@@ -8,7 +8,7 @@ import 'perfil.dart';
 import 'publicacao.dart';
 import 'turma.dart';
 
-// [Slide Navegação e estado] Tudo que as abas mostram, carregado de uma vez pelo
+// Tudo que as abas mostram, carregado de uma vez pelo
 // Repositorio e passado às telas pelo AppShell.
 /// Tudo que as abas precisam, num lugar só. Hoje vem dos dados de exemplo;
 /// quando tiver backend, só este objeto muda e as telas continuam iguais.

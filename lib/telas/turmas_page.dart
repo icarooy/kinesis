@@ -49,7 +49,7 @@ class _TurmasPageState extends State<TurmasPage> {
     }).toList();
   }
 
-  // [Slide Fluxo, passo 2 / Navegação e estado] push abre o formulário
+  // push abre o formulário
   // e espera a Turma salva (pop com resultado); setState atualiza a lista na hora.
   /// Abre o formulário (nova ou edição) e atualiza a lista com o que voltou.
   Future<void> _abrirFormulario([Turma? turma]) async {
@@ -78,7 +78,7 @@ class _TurmasPageState extends State<TurmasPage> {
     );
   }
 
-  // [Slide Validação] Excluir sempre pede confirmação antes.
+  // Excluir sempre pede confirmação antes.
   Future<void> _excluir(Turma turma) async {
     final ok = await confirmar(
       context,

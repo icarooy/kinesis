@@ -5,7 +5,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../tema/cores.dart';
 import '../widgets/qr_codigo.dart';
 
-// [Slide Tecnologias] Leitura do QR Code do clube com o pacote mobile_scanner.
+// Leitura do QR Code do clube com o pacote mobile_scanner.
 /// Câmera lendo o QR Code do clube. Volta com o código de 6 dígitos.
 class EscanearPage extends StatefulWidget {
   const EscanearPage({super.key});
@@ -31,7 +31,7 @@ class _EscanearPageState extends State<EscanearPage> {
       final codigo = codigoDoQr(b.rawValue);
       if (codigo != null) {
         _lido = true; // evita voltar duas vezes com leituras seguidas
-        // [Slide Navegação] pop com resultado: devolve o código para a tela anterior.
+        // pop com resultado: devolve o código para a tela anterior.
         Navigator.pop(context, codigo);
         return;
       }

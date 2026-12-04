@@ -186,7 +186,7 @@ class SecaoFormulario extends StatelessWidget {
   }
 }
 
-// [Slide Reuso] Outro mixin reutilizável: cria os controllers, detecta
+// Outro mixin reutilizável: cria os controllers, detecta
 // alteração (habilita o Salvar) e faz o dispose de todos.
 /// Cria os controllers com os valores atuais, avisa quando algum muda
 /// (pra habilitar o "Salvar") e faz o dispose de todos.

@@ -17,7 +17,7 @@ import 'ranking_page.dart';
 
 enum TipoUsuario { clube, atleta }
 
-// [Slide Navegação e estado] Tela principal depois do login (StatefulWidget).
+// Tela principal depois do login (StatefulWidget).
 // Carrega os dados do clube e mostra a barra inferior com as abas.
 /// "Casco" do app depois do login: carrega os dados do clube e mostra
 /// a barra de baixo + a tela da aba atual.
@@ -38,7 +38,7 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   Future<DadosApp>? _carga;
 
-  // [Ciclo de vida] didChangeDependencies: aqui o context já acessa o
+  // didChangeDependencies: aqui o context já acessa o
   // InheritedWidget, então é onde a carga dos dados começa (uma vez só, por causa do ??=).
   @override
   void didChangeDependencies() {
@@ -46,7 +46,7 @@ class _AppShellState extends State<AppShell> {
     _carga ??= Repositorio.de(context).carregar();
   }
 
-  // [Slide Navegação e estado] setState troca o Future e o FutureBuilder
+  // setState troca o Future e o FutureBuilder
   // redesenha a tela (usado ao puxar para atualizar e depois de salvar).
   Future<void> _recarregar() async {
     final nova = Repositorio.de(context).carregar();
@@ -60,14 +60,14 @@ class _AppShellState extends State<AppShell> {
 
   Future<void> _sair() async {
     await Repositorio.de(context).sair();
-    // [Slide Navegação] Logout: pushNamedAndRemoveUntil limpa a pilha,
+    // Logout: pushNamedAndRemoveUntil limpa a pilha,
     // o botão voltar não retorna para a área logada.
     if (mounted) Navigator.pushNamedAndRemoveUntil(context, '/login', (_) => false);
   }
 
   @override
   Widget build(BuildContext context) {
-    // [Slide Validação] FutureBuilder: carregando, erro (tela com 'Tentar de novo')
+    // FutureBuilder: carregando, erro (tela com 'Tentar de novo')
     // ou os dados prontos.
     return FutureBuilder<DadosApp>(
       future: _carga,
@@ -163,7 +163,7 @@ class _ConteudoShellState extends State<_ConteudoShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: EscopoAba(
-        // [Slide Navegação e estado] IndexedStack mantém cada aba viva: trocar de aba
+        // IndexedStack mantém cada aba viva: trocar de aba
         // não perde o estado (filtros, mês do calendário...).
         child: IndexedStack(index: _abas.indexOf(atual), children: _telas),
       ),
@@ -172,7 +172,7 @@ class _ConteudoShellState extends State<_ConteudoShell> {
   }
 }
 
-// [Slide Validação] Tela de erro de carga, com 'Tentar de novo' e 'Sair'.
+// Tela de erro de carga, com 'Tentar de novo' e 'Sair'.
 /// Falha ao carregar (sem internet, sem permissão, admin não aprovado...).
 class _TelaErro extends StatelessWidget {
   final String mensagem;

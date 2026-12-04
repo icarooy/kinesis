@@ -1,4 +1,4 @@
-// [Slide Escopo / Entidades] Os três papéis do app: dono do clube, admin e atleta.
+// Os três papéis do app: dono do clube, admin e atleta.
 /// Papel do usuário no app. Define as abas e o que ele pode alterar.
 enum Papel {
   /// Dono do clube (quem cadastrou o clube).
@@ -16,7 +16,7 @@ enum Papel {
   bool get gestor => this != atleta;
 }
 
-// [Slide Entidades] Perfil (usuarios/{uid}) N:1 Clube. clubeId é anulável:
+// Perfil (usuarios/{uid}) N:1 Clube. clubeId é anulável:
 // fica null até o usuário entrar num clube.
 /// Documento `usuarios/{uid}`: quem está logado e a qual clube pertence.
 class Perfil {

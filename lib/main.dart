@@ -34,7 +34,7 @@ const barrasClaras = SystemUiOverlayStyle(
 /// sem Firebase (para apresentações e para mexer nas telas sem internet).
 const modoDemo = bool.fromEnvironment('DEMO');
 
-// [Slide Tecnologias / Firebase] main é assíncrona: espera o
+// A função main é assíncrona: espera o
 // SharedPreferences e o Firebase.initializeApp (com firebase_options.dart)
 // antes de desenhar a primeira tela.
 Future<void> main() async {
@@ -42,7 +42,7 @@ Future<void> main() async {
   FlutterNativeSplash.preserve(widgetsBinding: WidgetsFlutterBinding.ensureInitialized());
   // barras de status e de navegação brancas, com ícones escuros (sem véu escuro por cima)
   SystemChrome.setSystemUIOverlayStyle(barrasClaras);
-  // [Slide Fluxo, passo 1] SharedPreferences (chave-valor local):
+  // SharedPreferences (chave-valor local):
   // guarda se o usuário já viu o tour, para não mostrar de novo.
   final prefs = await SharedPreferences.getInstance();
   if (modoDemo) {
@@ -65,7 +65,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // [Slide Reuso] O ProvedorRepositorio (InheritedWidget) fica acima
+    // O ProvedorRepositorio (InheritedWidget) fica acima
     // do MaterialApp e entrega o mesmo Repositorio para todas as telas.
     return ProvedorRepositorio(
       repositorio: repositorio,
@@ -77,7 +77,7 @@ class MyApp extends StatelessWidget {
         supportedLocales: const [Locale('pt', 'BR')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: ThemeData(
-          // [Slide Tecnologias] Material Design 3 com paleta gerada a partir do preto.
+          // Material Design 3 com paleta gerada a partir do preto.
           useMaterial3: true,
           scaffoldBackgroundColor: Colors.white,
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.black, surface: Colors.white),
@@ -90,7 +90,7 @@ class MyApp extends StatelessWidget {
         // e as telas de topo preto declaram as suas por cima desta)
         builder: (context, tela) =>
             AnnotatedRegion<SystemUiOverlayStyle>(value: barrasClaras, child: tela!),
-        // [Slide Navegação] Navegação declarativa: rotas nomeadas no MaterialApp.
+        // Navegação declarativa: rotas nomeadas no MaterialApp.
         // A rota '/' (abertura) decide se vai para o tour, o login ou a área do usuário.
         initialRoute: '/',
         routes: {
@@ -102,7 +102,7 @@ class MyApp extends StatelessWidget {
           '/cadastro-admin': (_) => const CadastroAdminPage(),
           '/cadastro-atleta': (_) => const CadastroAtletaPage(),
           // argumento: TipoUsuario (admin entra como clube, atleta como aluno)
-          // [Slide Navegação] Rota que recebe argumento: o papel do usuário
+          // Rota que recebe argumento: o papel do usuário
           // chega por ModalRoute.of(context).settings.arguments.
           '/conectar-clube': (context) => ConectarClubePage(
             tipo: ModalRoute.of(context)?.settings.arguments as TipoUsuario? ?? TipoUsuario.atleta,

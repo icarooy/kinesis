@@ -44,7 +44,7 @@ class _CampoDataState extends State<CampoData> {
       ? ''
       : '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
 
-  // [Ciclo de vida] didUpdateWidget: o pai mudou o valor, então o texto
+  // didUpdateWidget: o pai mudou o valor, então o texto
   // do campo é atualizado.
   @override
   void didUpdateWidget(CampoData antigo) {

@@ -1,4 +1,4 @@
-// [Slide Entidades] Turma: pertence ao Clube (1:N) e tem vários Atletas (1:N).
+// Turma: pertence ao Clube (1:N) e tem vários Atletas (1:N).
 /// Uma turma do clube.
 class Turma {
   /// Id do documento no Firestore ('' nos dados de exemplo).
