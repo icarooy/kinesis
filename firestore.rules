@@ -1,0 +1,265 @@
+rules_version = '2';
+
+// Regras do Kinesis. Ideia geral:
+//  - cada usuário só lê/escreve o próprio documento em usuarios/{uid};
+//  - só membros de um clube leem os dados dele (clubes/{clubeId}/...);
+//  - só o dono do clube e admins APROVADOS alteram turmas, atletas, cobranças etc.;
+//  - para entrar num clube é preciso saber o código de 6 dígitos (codigos/{codigo}).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- funções auxiliares ----------
+    function logado() {
+      return request.auth != null;
+    }
+
+    function eu() {
+      return request.auth.uid;
+    }
+
+    function caminho(p) {
+      return path('/databases/' + database + '/documents/' + p);
+    }
+
+    function meuPerfil() {
+      return get(caminho('usuarios/' + eu())).data;
+    }
+
+    function membro(clubeId) {
+      return logado() && meuPerfil().clubeId == clubeId;
+    }
+
+    function dono(clubeId) {
+      return logado() && get(caminho('clubes/' + clubeId)).data.dono == eu();
+    }
+
+    function adminAprovado(clubeId) {
+      let pedido = caminho('clubes/' + clubeId + '/admins/' + eu());
+      return membro(clubeId) && exists(pedido) && get(pedido).data.aprovado == true;
+    }
+
+    function gestor(clubeId) {
+      return dono(clubeId) || adminAprovado(clubeId);
+    }
+
+    // ficha do atleta logado (contas antigas: a ficha tem o id do próprio uid)
+    function minhaFicha() {
+      return meuPerfil().get('atletaId', eu());
+    }
+
+    // ficha que este atleta pode assumir: criada pelo clube com o e-mail da conta, ainda sem dono
+    function fichaLivreDoMeuEmail() {
+      return logado()
+        && resource.data.uid == null
+        && resource.data.email == request.auth.token.email;
+    }
+
+    function mudou() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // ---------- usuários ----------
+    match /usuarios/{uid} {
+      allow read: if logado() && uid == eu();
+
+      // cria o próprio perfil, sem clube (o vínculo vem depois, pelo código)
+      allow create: if logado() && uid == eu()
+        && request.resource.data.papel in ['clube', 'admin', 'atleta']
+        && request.resource.data.clubeId == null;
+
+      // o papel nunca muda; o clube só pode ser definido com um código válido
+      // (entrando num clube) ou criando o próprio clube no mesmo lote
+      allow update: if logado() && uid == eu()
+        && request.resource.data.papel == resource.data.papel
+        // atletaId só muda ao entrar no clube, apontando para uma ficha que é minha
+        && (
+          request.resource.data.get('atletaId', null) == resource.data.get('atletaId', null)
+          || getAfter(caminho('clubes/' + request.resource.data.clubeId + '/atletas/'
+               + request.resource.data.atletaId)).data.uid == eu()
+        )
+        && (
+          request.resource.data.clubeId == resource.data.clubeId
+          || (
+            resource.data.clubeId == null
+            && request.resource.data.codigoClube is string
+            && getAfter(caminho('codigos/' + request.resource.data.codigoClube)).data.clubeId
+                 == request.resource.data.clubeId
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // ---------- códigos de 6 dígitos ----------
+    match /codigos/{codigo} {
+      // só busca direta pelo código (sem listar todos)
+      allow get: if logado();
+      allow list: if false;
+
+      // criado junto com o clube, apenas pelo dono
+      allow create: if logado()
+        && codigo.matches('^[0-9]{6}$')
+        && getAfter(caminho('clubes/' + request.resource.data.clubeId)).data.dono == eu()
+        && getAfter(caminho('clubes/' + request.resource.data.clubeId)).data.codigo == codigo;
+      allow update, delete: if false;
+    }
+
+    // ---------- clubes ----------
+    match /clubes/{clubeId} {
+      allow read: if membro(clubeId);
+      allow create: if logado() && request.resource.data.dono == eu();
+      // dono e código não podem ser trocados
+      allow update: if gestor(clubeId)
+        && request.resource.data.dono == resource.data.dono
+        && request.resource.data.codigo == resource.data.codigo;
+      allow delete: if false;
+
+      // pedidos de admin (técnico, treinador...)
+      match /admins/{uid} {
+        allow read: if dono(clubeId) || (logado() && uid == eu());
+        // entra sempre como NÃO aprovado
+        allow create: if logado() && uid == eu()
+          && getAfter(caminho('usuarios/' + eu())).data.clubeId == clubeId
+          && request.resource.data.aprovado == false;
+        allow update: if dono(clubeId);
+        allow delete: if dono(clubeId) || (logado() && uid == eu());
+      }
+
+      match /turmas/{id} {
+        allow read: if membro(clubeId);
+        allow write: if gestor(clubeId);
+      }
+
+      match /eventos/{id} {
+        allow read: if membro(clubeId);
+        allow write: if gestor(clubeId);
+      }
+
+      // ficha do atleta. Criada pelo clube (uid null até o atleta assumir) ou pelo próprio
+      // atleta ao entrar com o código (id = uid dele).
+      match /atletas/{atletaId} {
+        function minha() {
+          return logado() && (atletaId == eu() || resource.data.get('uid', null) == eu());
+        }
+
+        // gestor vê todos; atleta vê a própria ficha e os colegas da mesma turma;
+        // quem vai entrar no clube acha a ficha livre com o próprio e-mail
+        allow read: if gestor(clubeId)
+          || minha()
+          || fichaLivreDoMeuEmail()
+          || (
+            membro(clubeId)
+            && resource.data.turmaId != null
+            && resource.data.turmaId
+                 == get(caminho('clubes/' + clubeId + '/atletas/' + minhaFicha())).data.turmaId
+          );
+
+        // o próprio atleta cria a ficha ao entrar com o código, sem turma/pontos/status
+        allow create: if gestor(clubeId) || (
+          logado() && atletaId == eu()
+          && request.resource.data.uid == eu()
+          && getAfter(caminho('usuarios/' + eu())).data.clubeId == clubeId
+          && request.resource.data.turmaId == null
+          && request.resource.data.pontos == 0
+          && request.resource.data.pagamento == 'emDia'
+        );
+
+        allow update: if gestor(clubeId)
+          // assumir a ficha criada pelo clube (só o campo uid, no mesmo lote que entra no clube)
+          || (
+            fichaLivreDoMeuEmail()
+            && mudou().hasOnly(['uid'])
+            && request.resource.data.uid == eu()
+            && getAfter(caminho('usuarios/' + eu())).data.clubeId == clubeId
+          )
+          // atleta só altera os próprios dados de contato
+          || (minha() && mudou().hasOnly(['nome', 'email', 'telefone', 'nascimento']));
+        allow delete: if gestor(clubeId);
+      }
+
+      // atletaId = uid do atleta ou 'todos'
+      match /cobrancas/{id} {
+        allow read: if gestor(clubeId)
+          || (membro(clubeId) && resource.data.atletaId in [minhaFicha(), 'todos']);
+        allow write: if gestor(clubeId);
+      }
+
+      match /publicacoes/{id} {
+        allow read: if membro(clubeId);
+        allow create, delete: if gestor(clubeId);
+        // membros só mexem nos contadores: curtidas (+1/-1) e comentários (+1)
+        allow update: if gestor(clubeId) || (
+          membro(clubeId) && (
+            (mudou().hasOnly(['curtidas'])
+              && request.resource.data.curtidas - resource.data.curtidas in [1, -1])
+            || (mudou().hasOnly(['comentarios'])
+              && request.resource.data.comentarios - resource.data.comentarios == 1)
+          )
+        );
+
+        match /curtidas/{uid} {
+          allow read: if membro(clubeId);
+          allow create, delete: if membro(clubeId) && uid == eu();
+        }
+
+        match /comentarios/{cid} {
+          allow read: if membro(clubeId);
+          allow create: if membro(clubeId)
+            && request.resource.data.autorId == eu()
+            && request.resource.data.texto is string
+            && request.resource.data.texto.size() <= 1000;
+          // o autor apaga o próprio comentário; o clube modera
+          allow delete: if gestor(clubeId) || (logado() && resource.data.autorId == eu());
+        }
+      }
+
+      match /conversas/{id} {
+        allow read: if membro(clubeId);
+        // o "Chat Geral" nasce no mesmo lote que cria o clube
+        allow create: if gestor(clubeId)
+          || (logado() && getAfter(caminho('clubes/' + clubeId)).data.dono == eu());
+        // quem manda mensagem atualiza a prévia da lista (última mensagem + horário)
+        allow update: if gestor(clubeId)
+          || (membro(clubeId) && mudou().hasOnly(['ultimaMensagem', 'data']));
+        allow delete: if gestor(clubeId);
+
+        match /mensagens/{msg} {
+          allow read: if membro(clubeId);
+          allow create: if membro(clubeId)
+            && request.resource.data.autorId == eu()
+            && request.resource.data.texto is string
+            && request.resource.data.texto.size() <= 2000;
+          allow update, delete: if gestor(clubeId);
+        }
+      }
+
+      // chamadas (listas de presença) — id = id do evento
+      match /presencas/{eventoId} {
+        allow read: if membro(clubeId);
+        allow write: if gestor(clubeId);
+      }
+
+      // para = 'clube' (gestores), 'atletas' (todos os alunos) ou o uid de alguém
+      match /notificacoes/{id} {
+        allow read: if (gestor(clubeId) && resource.data.para == 'clube')
+          || (membro(clubeId) && resource.data.para in [eu(), 'atletas']);
+        // gestor notifica qualquer um; quem entra no clube avisa o clube (no mesmo lote)
+        allow create: if gestor(clubeId) || (
+          logado()
+          && request.resource.data.para == 'clube'
+          && request.resource.data.autorId == eu()
+          && getAfter(caminho('usuarios/' + eu())).data.clubeId == clubeId
+        );
+        allow delete: if gestor(clubeId);
+        // marcar como lida: só se acrescentar o próprio uid em lidaPor
+        allow update: if gestor(clubeId) || (
+          membro(clubeId)
+          && mudou().hasOnly(['lidaPor'])
+          && request.resource.data.lidaPor.hasAll(resource.data.lidaPor)
+          && request.resource.data.lidaPor.hasAny([eu()])
+          && request.resource.data.lidaPor.size() <= resource.data.lidaPor.size() + 1
+        );
+      }
+    }
+  }
+}

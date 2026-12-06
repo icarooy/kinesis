@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "420260945010",
+    "project_id": "kinesis-4100b",
+    "storage_bucket": "kinesis-4100b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420260945010:android:6d949b10994d6a1a47b6eb",
+        "android_client_info": {
+          "package_name": "com.pdm.kinesis"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4lDtvVDCssHLgN2ahBfB6JmCSJIdPuBk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
